@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 348" fill="none">
+  <defs>
+    <linearGradient id="marker" x1=".25" x2=".65" y2="1">
+      <stop stop-color="#ffb55e"/><stop offset=".35" stop-color="#ff6b23"/><stop offset="1" stop-color="#e44116"/>
+    </linearGradient>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <path id="line" d="M-20 270Q18 301 71 290C168 270 88 223 204 205S211 106 302 106 382 33 502 58"/>
+    <g id="lines" stroke="white" stroke-width="1.6">
+      <use xlink:href="#line"/><use xlink:href="#line" y="18"/><use xlink:href="#line" y="36"/><use xlink:href="#line" y="54"/>
+    </g>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="fade"><path fill="url(#shade)" d="M0 0h480v348H0z"/></mask>
+  </defs>
+  <g mask="url(#fade)" opacity=".65">
+    <use xlink:href="#lines" y="-216"/><use xlink:href="#lines" y="-144"/><use xlink:href="#lines" y="-72"/>
+    <use xlink:href="#lines"/><use xlink:href="#lines" y="72"/><use xlink:href="#lines" y="144"/><use xlink:href="#lines" y="216"/>
+  </g>
+  <path d="M-15 210C184 109 55 342 219 290S193 160 364 192" stroke="#813517" stroke-width="4" stroke-dasharray="6 10" stroke-linecap="round"/>
+  <circle cx="364" cy="192" r="12" fill="white" stroke="#813517" stroke-width="5"/>
+  <ellipse cx="220" cy="290" rx="45" ry="10" fill="#9b4712" opacity=".55" filter="url(#blur)"/>
+  <ellipse cx="219" cy="290" rx="46" ry="15" stroke="white" stroke-width="2"/>
+  <path d="M219 288C205 269 128 196 128 136a91 91 0 0 1 182 0c0 60-77 133-91 152Z" fill="url(#marker)" stroke="#ffe5b4" stroke-width="2"/>
+  <circle cx="219" cy="137" r="42" fill="#b63310"/>
+  <circle cx="219" cy="141" r="39" fill="#fff6e4"/>
+  <path d="M147 140a74 74 0 0 1 53-70" stroke="#ffd199" stroke-linecap="round" stroke-width="7"/>
+</svg>
