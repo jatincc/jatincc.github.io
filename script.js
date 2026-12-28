@@ -62,10 +62,17 @@ const sections = links.map(link => document.querySelector(link.hash));
 function updateNavigation() {
   if (!mobile.matches) return;
   const atBottom = window.scrollY + window.innerHeight >= root.scrollHeight - 2;
+  const threshold = Math.min(innerHeight * 0.3, 180);
   let current = 0;
   sections.forEach((section, index) => {
-    if (atBottom || section.getBoundingClientRect().top <= innerHeight * 0.3) current = index;
+    if (section.getBoundingClientRect().top <= threshold) current = index;
   });
+  if (atBottom) {
+    // On tall screens, two anchors can share the same final scroll position.
+    const target = links.findIndex(link => link.hash === location.hash);
+    current = target >= 0 && sections[target].getBoundingClientRect().top >= 0
+      ? target : links.length - 1;
+  }
   links.forEach((link, index) => {
     if (index === current) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -73,5 +80,6 @@ function updateNavigation() {
 }
 
 window.addEventListener("scroll", updateNavigation, { passive: true });
+window.addEventListener("hashchange", updateNavigation);
 window.addEventListener("resize", updateNavigation);
 updateNavigation();
