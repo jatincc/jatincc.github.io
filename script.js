@@ -208,43 +208,125 @@ if (panel.showModal) {
   });
 }
 
-const mobile = matchMedia("(max-width: 1023px)");
+const mobile = matchMedia("(max-width: 767px)");
+const board = document.querySelector(".board");
+const heading = board.querySelector("h1");
+const title = heading.querySelector(".title");
+const name = title.textContent;
 const dock = document.querySelector("nav");
 const links = [...document.querySelectorAll("nav a")];
 const sections = links.map(link => document.querySelector(link.hash));
 
-function updateNavigation(force = false) {
-  const atBottom = page.scrollTop + page.clientHeight >= page.scrollHeight - 2;
-  const threshold = Math.min(page.clientHeight * 0.3, 180);
-  const positions = sections.map(section => section.getBoundingClientRect().top);
-  const target = links.findIndex(link => link.hash === location.hash);
-  let current = 0;
-  positions.forEach((top, index) => {
-    if (top <= threshold && top > positions[current] + 1) current = index;
-  });
-  // Grid neighbours and the last tablet sections can share a scroll destination.
-  if (atBottom && page.scrollTop > 0) {
-    current = target >= 0 && positions[target] >= 0 ? target : links.length - 1;
-  } else if (target >= 0 && (Math.abs(positions[target]) <= 26 || page.scrollHeight === page.clientHeight)) {
-    current = target;
-  } else if (page.scrollTop < 2) {
-    current = 0;
-  } else if (!mobile.matches && current === 0) {
-    current = 1;
-  }
-  const active = links[current];
+function highlight(active, force = false) {
   if (!force && active.hasAttribute("aria-current")) return;
   dock.style.setProperty("--slide", `${active.offsetLeft}px`);
   dock.style.setProperty("--size", `${active.offsetWidth}px`);
-  links.forEach((link, index) => {
-    if (index === current) link.setAttribute("aria-current", "location");
+  for (const link of links) {
+    if (link === active) link.setAttribute("aria-current", mobile.matches ? "location" : "page");
     else link.removeAttribute("aria-current");
+  }
+}
+
+function updateNavigation(force = false) {
+  if (!mobile.matches) {
+    highlight(links.find(link => link.hash === location.hash) || links[0], force);
+    return;
+  }
+  const threshold = Math.min(page.clientHeight * 0.3, 180);
+  const positions = sections.map(section => section.getBoundingClientRect().top);
+  let current = positions.findLastIndex(top => top <= threshold);
+  if (page.scrollTop + page.clientHeight >= page.scrollHeight - 2) {
+    const target = links.findIndex(link => link.hash === location.hash);
+    current = target >= 0 && positions[target] >= 0 ? target : links.length - 1;
+  }
+  highlight(links[current] || links[0], force);
+}
+
+// Measure the same cards on both sides of a layout change. The grid itself
+// changes immediately, so keyboard and pointer input needn't wait for motion.
+const tiles = [...board.children];
+let moves = [];
+function stopMoves() {
+  moves.forEach(move => move.cancel());
+  moves = [];
+}
+
+function showView(link, animate = true) {
+  const focused = link && link !== links[0];
+  const view = focused ? link.hash.slice(1) : "";
+  const changed = view !== (board.dataset.view || "");
+  const moving = changed && animate && !reducedMotion.matches && board.animate;
+  const previous = moving && tiles.map(tile => tile.getBoundingClientRect());
+  stopMoves();
+  resetLighting();
+  if (animate) board.classList.add("navigated");
+  if (focused) board.dataset.view = view;
+  else delete board.dataset.view;
+  title.textContent = focused ? link.getAttribute("aria-label") || link.textContent : name;
+  if (link) page.scrollTo({ top: 0, behavior: "instant" });
+  updateNavigation(true);
+  if (!moving) return;
+
+  const next = tiles.map(tile => tile.getBoundingClientRect());
+  next.forEach((rect, index) => {
+    if (!rect.width || rect.top >= page.clientHeight) return;
+    const old = previous[index];
+    const shared = old.width && old.bottom > 0 && old.top < page.clientHeight;
+    const from = shared && tiles[index] !== heading.parentElement
+      ? `translate(${old.left - rect.left}px, ${old.top - rect.top}px) scale(${old.width / rect.width}, ${old.height / rect.height})`
+      : "translateY(14px)";
+    moves.push(tiles[index].animate([
+      { transform: from, transformOrigin: "top left", opacity: shared ? .65 : 0 },
+      { transform: "none", transformOrigin: "top left", opacity: 1 }
+    ], { duration: 420, easing: "cubic-bezier(.2,.75,.25,1)" }));
   });
 }
 
-page.addEventListener("scroll", () => updateNavigation(), { passive: true });
-window.addEventListener("hashchange", () => updateNavigation());
+function syncView() {
+  const link = links.find(item => item.hash === location.hash);
+  if (mobile.matches) {
+    if (board.dataset.view) showView(null, false);
+    if (link) document.querySelector(link.hash).scrollIntoView({ behavior: "instant" });
+    updateNavigation(true);
+  } else {
+    showView(link, false);
+    if (!link && location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
+  }
+}
+
+function navigate(link) {
+  if (location.hash !== link.hash) history.pushState(null, "", link.hash);
+  showView(link);
+  heading.focus({ preventScroll: true });
+}
+
+for (const anchor of [...links, ...board.querySelectorAll(".overview-link, .actions .primary")]) {
+  anchor.addEventListener("click", event => {
+    if (mobile.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(links.find(link => link.hash === anchor.hash));
+  });
+}
+dock.addEventListener("keydown", event => {
+  const index = links.indexOf(event.target);
+  if (mobile.matches || index < 0 || !["ArrowRight", "ArrowLeft"].includes(event.key)) return;
+  event.preventDefault();
+  const step = event.key === "ArrowRight" ? 1 : -1;
+  links[(index + step + links.length) % links.length].focus();
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && board.dataset.view && !document.querySelector("dialog[open]")) {
+    navigate(links[0]);
+  }
+});
+page.addEventListener("scroll", () => {
+  if (mobile.matches) updateNavigation();
+}, { passive: true });
+reducedMotion.addEventListener("change", stopMoves);
+mobile.addEventListener("change", syncView);
+window.addEventListener("hashchange", syncView);
 window.addEventListener("resize", () => updateNavigation(true));
+syncView();
 document.fonts.ready.then(() => updateNavigation(true));
 
 const copy = document.getElementById("copy-email");

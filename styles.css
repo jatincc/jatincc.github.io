@@ -184,7 +184,10 @@ h1 {
   line-height: 1.08;
   letter-spacing: -.06em;
 }
-h1 span { color: var(--accent); }
+h1 span:last-child { color: var(--accent); }
+h1:focus { outline: none; }
+.view-name, .overview-link.glass, .leadership-detail, .history li a,
+.contact-intro, .contact button span { display: none; }
 .role {
   color: var(--ink);
   font-size: clamp(18px, 1.53vw, 25px);
@@ -597,7 +600,166 @@ article details p { margin: 0 0 16px; }
   .delivery p:has(strong) { gap: 10px; }
   .delivery strong { min-width: 2.12em; }
 }
-@media (max-width: 1023px) {
+/* Tablets keep a two-column overview, including in landscape. */
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root { --gap: 20px; --pad: clamp(22px, 2.7vw, 32px); }
+  .board {
+    max-width: 1020px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "intro savings"
+      "platform delivery"
+      "migration migration"
+      "history leadership"
+      "history skills"
+      "links contact";
+  }
+  .intro { padding-inline: 0; }
+  .intro h1 { font-size: clamp(48px, 6.2vw, 68px); }
+  .role { font-size: clamp(18px, 2.25vw, 24px); }
+  .delivery { display: flex; flex-direction: column; justify-content: space-between; }
+  .delivery strong { font-size: clamp(38px, 4.5vw, 52px); }
+  .skills a, nav a, nav .launcher:not([hidden]) { min-height: 48px; }
+  nav::before { height: 48px; }
+  .arrow { width: 40px; height: 40px; }
+  .stack { width: clamp(185px, 23vw, 245px); }
+  .board:not([data-view]) .migration {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    column-gap: 24px;
+  }
+  .board:not([data-view]) .migration .label { justify-self: start; }
+  .board:not([data-view]) .migration h2 { max-width: none; }
+  .board:not([data-view]) .migration .route { grid-area: 2 / 2 / 4; }
+}
+
+/* A selected topic reuses the overview cards and their original detail links. */
+.board[data-view] {
+  max-width: 1240px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+}
+.board[data-view] > :target { scroll-margin-top: 140px; }
+.board.navigated :is(.intro > *, .platform, .savings, .revealed, .revealed *) {
+  animation: none;
+}
+.board[data-view] .intro {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 8px 0 12px;
+}
+.board[data-view] .tools { display: contents; }
+.board[data-view] .view-name { display: inline; font-weight: 600; font-size: 18px; }
+.board[data-view] .intro h1 {
+  order: 1;
+  font-size: clamp(36px, 4vw, 56px);
+  letter-spacing: -.045em;
+  margin-right: auto;
+  padding-left: 20px;
+  border-left: 1px solid color-mix(in srgb, var(--muted) 32%, transparent);
+}
+.board[data-view] .overview-link { display: inline-flex; order: 2; min-height: 44px; }
+.board[data-view] .theme { order: 3; }
+.board[data-view] .intro > :is(p, .actions) { display: none; }
+.board[data-view]:not([data-view="work"]) > :is(.platform, .savings, .delivery, .migration),
+.board[data-view]:not([data-view="leadership"]) > :is(.leadership, .skills),
+.board[data-view]:not([data-view="experience"]) > :is(.history, .shortcuts),
+.board[data-view]:not([data-view="contact"]) > .contact { display: none; }
+
+.board[data-view="work"] {
+  grid-template-areas: "intro intro" "savings platform" "delivery migration";
+}
+.board[data-view="work"] .delivery { display: flex; flex-direction: column; justify-content: space-between; }
+.board[data-view="work"] .savings strong { font-size: clamp(78px, 8vw, 112px); padding: 18px 0; }
+.board[data-view="work"] .breakdown { margin: 14px 0 22px; }
+.board[data-view="work"] .migration h2 { max-width: 21ch; }
+@media (min-width: 1200px) {
+  .board[data-view="work"] { --pad: 26px; }
+  .board[data-view="work"] .platform {
+    display: grid;
+    grid-template-columns: 1fr 43%;
+    grid-template-rows: auto 1fr auto;
+    align-items: center;
+  }
+  .board[data-view="work"] .label { justify-self: start; }
+  .board[data-view="work"] .platform h2 { grid-area: 2 / 1; font-size: clamp(32px, 2.7vw, 42px); }
+  .board[data-view="work"] .stack { grid-area: 2 / 2; width: min(100%, 212px); }
+  .board[data-view="work"] .platform p { grid-column: 1 / -1; font-size: 17px; }
+  .board[data-view="work"] .delivery p:has(strong) { font-size: 17px; padding-block: 10px; }
+  .board[data-view="work"] .migration h2 { max-width: none; }
+}
+
+.board[data-view="leadership"] { grid-template-areas: "intro intro" "leadership skills"; }
+[data-view="leadership"] .leadership { background: var(--tint); }
+[data-view="leadership"] .team { height: 82px; margin-block: 28px; }
+[data-view="leadership"] .leadership-detail { display: block; }
+[data-view="leadership"] .skills { display: flex; flex-direction: column; }
+[data-view="leadership"] .skills a { flex: 1; font-size: clamp(16px, 1.45vw, 21px); }
+[data-view="leadership"] .card h2 { font-size: clamp(24px, 2.25vw, 34px); }
+
+.board[data-view="experience"] { grid-template-areas: "intro intro" "history history" "links links"; }
+[data-view="experience"] .history h2 { display: none; }
+[data-view="experience"] .history ol { margin-top: 0; }
+[data-view="experience"] .history li {
+  display: grid;
+  grid-template-columns: minmax(150px, 26%) 1fr;
+  column-gap: var(--gap);
+  padding-left: 30px;
+}
+[data-view="experience"] .history small { grid-row: 1 / 5; font-size: 15px; }
+[data-view="experience"] .history h3 { margin-top: 0; font-size: clamp(20px, 1.7vw, 26px); }
+[data-view="experience"] .history li a {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  color: var(--accent);
+  min-height: 44px;
+  font-weight: 500;
+}
+[data-view="experience"] .history li a:hover { text-decoration: underline; }
+[data-view="experience"] .shortcut { display: flex; align-items: center; gap: 18px; }
+[data-view="experience"] .shortcut h2 { margin: 0; font-size: 19px; }
+[data-view="experience"] .shortcut svg { position: static; margin-left: auto; }
+
+.board[data-view="contact"] { max-width: 960px; grid-template-areas: "intro intro" "contact contact"; }
+[data-view="contact"] .contact {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(40px, 7vh, 80px) 32px;
+  gap: 24px;
+}
+[data-view="contact"] .contact img { width: 76px; height: 76px; }
+[data-view="contact"] .contact h2 { font-size: clamp(34px, 4vw, 58px); }
+[data-view="contact"] .contact-intro {
+  display: block;
+  max-width: 45ch;
+  color: inherit;
+  opacity: .82;
+  margin: 12px auto 24px;
+  font-size: 18px;
+}
+[data-view="contact"] .contact a { font-size: 25px; gap: 10px; }
+[data-view="contact"] .contact button:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0 20px;
+  border-radius: 28px;
+}
+[data-view="contact"] .contact button span { display: inline; }
+[data-view="contact"] .contact [role=status]:not(:empty) {
+  top: auto;
+  right: auto;
+  bottom: 4px;
+}
+@media (max-width: 767px) {
   .canvas::before, .canvas::after {
     mask-image: linear-gradient(100deg, transparent, #0003 42%, #000b);
   }

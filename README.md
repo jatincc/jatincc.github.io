@@ -15,7 +15,8 @@ Open `index.html` in a browser, or run `python -m http.server 8147 --bind 127.0.
 
 - Open quick navigation from the search icon or **Ctrl+K** (**Cmd+K** on Mac). Type to filter, use the arrow keys and Enter to choose, and Escape to close. Check that closing a story returns focus to its trigger.
 - Toggle the theme and reload to check persistence. The circular reveal requires View Transitions; other browsers switch immediately.
-- Test light and dark at phone, tablet and desktop widths, especially 1023px and 1024px. Check that the dock highlights the selected section and leaves room to read the last card.
+- Below 768px the dock scrolls through a single column. From 768px it switches the board between Overview, Impact, Leadership, Experience and Contact. The overview uses two columns on tablets and three from 1200px. Test both sides of each breakpoint in light and dark mode.
+- On larger screens, use the JK logo, Overview link or Escape to return to the full board. On a focused dock link, use Left/Right then Enter to select another view. Check Back, Forward and direct links (`#work`, `#leadership`, `#experience`, `#contact`) as well as the individual case studies.
 - Scroll through the cards twice. Metrics and illustrations reveal once; pointer lighting is only active with a fine pointer. Enable reduced motion in the OS or browser to skip these effects and show final values immediately.
 - With JavaScript disabled, check direct links such as `#integration` and `#investment`. Switch Before/After with the arrow keys and expand the savings breakdown. If clipboard access is denied, Copy email selects the address for manual copying; the email link works independently.
 

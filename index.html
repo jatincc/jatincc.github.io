@@ -27,7 +27,7 @@
   </svg>
 
   <nav aria-label="Page sections">
-    <a href="#home" aria-label="Home"><img src="images/jk.svg" width="28" height="28" alt=""></a>
+    <a href="#home" aria-label="Overview"><img src="images/jk.svg" width="28" height="28" alt=""></a>
     <a href="#work">Impact</a>
     <a href="#leadership">Leadership</a>
     <a href="#experience">Experience</a>
@@ -42,6 +42,11 @@
     <header class="intro">
       <div class="tools">
         <img class="monogram" src="images/jk.svg" alt="" width="48" height="48">
+        <span class="view-name">Jatin Kumar</span>
+        <a class="overview-link glass" href="#home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+          Overview
+        </a>
         <button class="launcher" type="button" aria-label="Open command palette" aria-haspopup="dialog" hidden>
           <svg aria-hidden="true"><use href="#search"/></svg>
         </button>
@@ -50,11 +55,11 @@
           <span class="track" aria-hidden="true"></span>
         </button>
       </div>
-      <h1>Jatin Kumar<span>.</span></h1>
+      <h1 tabindex="-1"><span class="title">Jatin Kumar</span><span>.</span></h1>
       <p class="role">Technology &amp; Engineering Leader</p>
       <p>I report directly to the CEO at HenCo Group and work with senior leaders to set technology priorities across three Australian hire brands. I led the move to a shared platform and cut cloud and vendor costs.</p>
       <div class="actions">
-        <a class="glass primary" href="#investment" data-panel>View impact<svg aria-hidden="true"><use href="#open"/></svg></a>
+        <a class="glass primary" href="#work">View impact<svg aria-hidden="true"><use href="#open"/></svg></a>
         <a class="glass" href="mailto:hello@jatin.cc"><svg aria-hidden="true"><use href="#mail"/></svg>Email me</a>
       </div>
     </header>
@@ -161,6 +166,7 @@
       </svg>
       <p>I start by agreeing on priorities with senior leaders. When we cut cloud costs, for example, we tracked availability alongside spend.</p>
       <p>As I grew the team from three to six engineers across two locations, I delegated more responsibility and introduced career pathways.</p>
+      <p class="leadership-detail">I manage hiring, onboarding and performance reviews for engineers working onsite and remotely. I also coach the team on AI-assisted development and set standards for reviewing that work.</p>
     </a>
     <section class="card skills" id="skills">
       <h2>Strategic capabilities</h2>
@@ -179,6 +185,7 @@
           <h3>Technical Lead</h3>
           <p>HenCo Group</p>
           <p>I guide architecture and vendor selection for cloud, data, CRM and AI tools, and set engineering standards across the group.</p>
+          <a href="#integration" data-panel>Explore the platform integration <svg aria-hidden="true"><use href="#open"/></svg></a>
         </li>
         <li>
           <small>Feb 2022 – 2024</small>
@@ -191,6 +198,7 @@
           <h3>Senior Software Engineer</h3>
           <p>Trak’N Go</p>
           <p>I led the AWS migration and redesigned the GPS tracking dashboard for this sister company.</p>
+          <a href="#cloud" data-panel>Explore the AWS migration <svg aria-hidden="true"><use href="#open"/></svg></a>
         </li>
         <li>
           <small>Dec 2019 – Oct 2020</small>
@@ -216,10 +224,11 @@
       <img src="images/jk.svg" width="44" height="44" alt="">
       <div>
         <h2>Get in touch</h2>
+        <p class="contact-intro">For conversations about technology strategy, engineering leadership or a new opportunity, email me directly.</p>
         <a href="mailto:hello@jatin.cc">hello@jatin.cc <svg aria-hidden="true"><use href="#open"/></svg></a>
       </div>
       <button type="button" id="copy-email" aria-label="Copy email" title="Copy email" hidden>
-        <svg aria-hidden="true"><use href="#copy"/></svg>
+        <svg aria-hidden="true"><use href="#copy"/></svg><span>Copy email</span>
       </button>
       <span role="status"></span>
     </section>
