@@ -122,15 +122,14 @@ small { font-size: 13px; }
   justify-content: center;
   padding: 18px clamp(4px, 1vw, 18px);
 }
-.tools, .location, .theme, .actions, .glass, nav a {
+.tools, .theme, .actions, .glass, nav a {
   display: flex;
   align-items: center;
   gap: 8px;
   font-weight: 500;
 }
-.tools { justify-content: space-between; margin-bottom: 22px; }
-.location { font-size: 14px; gap: 5px; }
-.location svg { color: var(--accent); font-size: 17px; }
+.tools { justify-content: flex-end; }
+.tools:has(.theme:not([hidden])) { margin-bottom: 22px; }
 h1 {
   font-size: clamp(46px, 4.65vw, 78px);
   line-height: 1.08;
