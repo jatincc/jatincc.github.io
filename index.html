@@ -15,18 +15,36 @@
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
-<body id="home">
+<body>
+  <div class="canvas" aria-hidden="true"><div class="glow"></div></div>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="open" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="house" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v11h-6v-7H9v7H3Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1-1-1-3V6q0-3 3-3h7q2 0 3 1"/></symbol>
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 7 6q2 1.5 4 0l7-6"/></symbol>
     <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14a9 9 0 0 1-10.7-11A9.3 9.3 0 1 0 20.8 14Z" fill="currentColor"/><path d="M18 2v6m-3-3h6"/></symbol>
     <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
 
-  <main class="board">
+  <nav aria-label="Page sections">
+    <a href="#home" aria-label="Home"><img src="images/jk.svg" width="28" height="28" alt=""></a>
+    <a href="#work">Impact</a>
+    <a href="#leadership">Leadership</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact" aria-label="Contact"><svg aria-hidden="true"><use href="#mail"/></svg><span>Contact</span></a>
+    <button class="launcher" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" hidden>
+      <svg aria-hidden="true"><use href="#search"/></svg><kbd>Ctrl K</kbd>
+    </button>
+  </nav>
+
+  <main class="page" tabindex="0" aria-label="Jatin Kumar’s portfolio">
+  <div class="board" id="home">
     <header class="intro">
       <div class="tools">
+        <img class="monogram" src="images/jk.svg" alt="" width="48" height="48">
+        <button class="launcher" type="button" aria-label="Open command palette" aria-haspopup="dialog" hidden>
+          <svg aria-hidden="true"><use href="#search"/></svg>
+        </button>
         <button class="theme" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
           <svg aria-hidden="true"><use href="#moon"/></svg>
           <span class="track" aria-hidden="true"></span>
@@ -55,22 +73,68 @@
     <a class="card platform" href="#integration" data-panel>
       <span class="label">HenCo Group</span>
       <span class="arrow"><svg aria-hidden="true"><use href="#open"/></svg></span>
-      <img src="images/platform.svg" alt="" width="480" height="480">
+      <svg class="stack" viewBox="0 0 480 480" aria-hidden="true">
+        <defs>
+          <linearGradient id="stack-rim">
+            <stop stop-color="#e1f8ff"/><stop offset=".04" stop-color="#699aff"/>
+            <stop offset=".46" stop-color="#2858ce"/><stop offset=".5" stop-color="#c2e6ff"/>
+            <stop offset=".54" stop-color="#447aff"/><stop offset=".96" stop-color="#122fb9"/><stop offset="1" stop-color="#70abff"/>
+          </linearGradient>
+          <linearGradient id="stack-face" x2=".7" y2="1">
+            <stop stop-color="#e0f5ff"/><stop offset=".45" stop-color="#84acff"/><stop offset="1" stop-color="#3153ff"/>
+          </linearGradient>
+          <linearGradient id="stack-glass" x2=".85" y2="1">
+            <stop stop-color="#fff"/><stop offset=".38" stop-color="#badbff"/><stop offset="1" stop-color="#608aff"/>
+          </linearGradient>
+          <path id="stack-tile" d="M87 105 216 35Q240 22 264 35L393 105Q417 118 393 131L264 201Q240 214 216 201L87 131Q63 118 87 105Z"/>
+          <g id="stack-plate">
+            <path d="M75 118v16q0 7 12 13l129 70q24 13 48 0l129-70q12-6 12-13v-16" fill="url(#stack-rim)" stroke="#bbdfff"/>
+            <use href="#stack-tile" stroke="#e0edff" stroke-width="2"/>
+            <use href="#stack-tile" transform="translate(24 11.8) scale(.9)" fill="none" stroke="white" opacity=".45"/>
+          </g>
+          <pattern id="stack-grid" width="88" height="48" patternUnits="userSpaceOnUse">
+            <path d="m0 0 88 48m0-48L0 48" stroke="#c5daff" opacity=".2"/>
+            <circle cx="44" cy="24" r="2" fill="#c5daff"/>
+          </pattern>
+        </defs>
+        <ellipse cx="240" cy="235" rx="238" ry="184" fill="url(#stack-grid)"/>
+        <g id="stack-base"><use href="#stack-plate" y="205" fill="url(#stack-face)"/></g>
+        <g id="stack-middle"><use href="#stack-plate" y="119" fill="url(#stack-face)"/></g>
+        <g id="stack-top">
+          <use href="#stack-plate" y="33" fill="url(#stack-glass)"/>
+          <g transform="translate(240 151) scale(1 .56) rotate(45)" fill="white">
+            <rect x="-56" y="-56" width="50" height="50" rx="13"/>
+            <rect x="6" y="-56" width="50" height="50" rx="13"/>
+            <rect x="-56" y="6" width="50" height="50" rx="13"/>
+            <path d="M31 3v56M3 31h56" stroke="white" stroke-width="14"/>
+          </g>
+        </g>
+        <path class="wires" d="M86 178v143m308-143v143M240 256v145" stroke="#d5eeff" stroke-dasharray="3 5" stroke-width="2"/>
+      </svg>
       <h2>Three brands,<br>one platform.</h2>
       <p>With a shared roadmap, we retired four duplicate systems and cut tooling spend by 25%.</p>
     </a>
     <a class="card delivery" href="#ai" data-panel>
       <span class="arrow"><svg aria-hidden="true"><use href="#open"/></svg></span>
       <h2>Engineering delivery</h2>
-      <p><strong>30%</strong> shorter feature lead time</p>
-      <p><strong>85%</strong> weekly AI tool adoption</p>
+      <p><strong>30%</strong> shorter feature lead time
+        <svg class="lead-time" viewBox="0 0 44 44" aria-hidden="true">
+          <path d="M4 12h36" opacity=".25"/><path d="M4 24h25.2"/><path d="M23 18l6.2 6-6.2 6"/>
+        </svg>
+      </p>
+      <p><strong>85%</strong> weekly AI tool adoption
+        <svg class="adoption" viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="17" opacity=".18"/>
+          <circle cx="22" cy="22" r="17" pathLength="100" stroke-dasharray="85 100" transform="rotate(-90 22 22)"/>
+        </svg>
+      </p>
       <p>We modernised .NET applications, shipped smaller changes through CI/CD and introduced AI-assisted development.</p>
     </a>
     <a class="card migration" href="#cloud" data-panel>
       <span class="arrow"><svg aria-hidden="true"><use href="#open"/></svg></span>
       <span class="label">Trak’N Go</span>
       <svg class="route" viewBox="0 0 320 88" aria-hidden="true">
-        <path d="M14 68C65 68 62 22 112 22S170 67 211 67Q253 67 292 24" stroke-dasharray="4 6"/>
+        <path d="M14 68C65 68 62 22 112 22S170 67 211 67Q253 67 292 24" pathLength="100" stroke-dasharray="100"/>
         <circle cx="14" cy="68" r="6" fill="currentColor"/>
         <circle cx="292" cy="24" r="21" fill="currentColor" opacity=".12"/>
         <circle cx="292" cy="24" r="12" opacity=".4"/>
@@ -83,6 +147,18 @@
     <a class="card leadership" id="leadership" href="#people-lead" data-panel>
       <span class="arrow"><svg aria-hidden="true"><use href="#open"/></svg></span>
       <h2>How I lead</h2>
+      <svg class="team" viewBox="0 0 280 60" aria-hidden="true">
+        <path d="M16 30 66 12 116 30 66 48Z" opacity=".5"/>
+        <g class="new-links">
+          <path d="M116 30 164 30 214 12 264 30 214 48 164 30" pathLength="100" stroke-dasharray="100"/>
+        </g>
+        <g class="members">
+          <circle cx="16" cy="30" r="8"/><circle cx="66" cy="12" r="8"/><circle cx="116" cy="30" r="8"/>
+        </g>
+        <g class="new-members">
+          <circle cx="164" cy="30" r="8"/><circle cx="214" cy="12" r="8"/><circle cx="264" cy="30" r="8"/>
+        </g>
+      </svg>
       <p>I start by agreeing on priorities with senior leaders. When we cut cloud costs, for example, we tracked availability alongside spend.</p>
       <p>As I grew the team from three to six engineers across two locations, I delegated more responsibility and introduced career pathways.</p>
     </a>
@@ -136,23 +212,22 @@
         <svg aria-hidden="true"><use href="#open"/></svg>
       </a>
     </div>
-    <a class="card contact" id="contact" href="mailto:hello@jatin.cc">
-      <svg aria-hidden="true"><use href="#mail"/></svg>
-      <div><h2>Get in touch</h2><p>hello@jatin.cc</p></div>
-      <svg aria-hidden="true"><use href="#open"/></svg>
-    </a>
-  </main>
-
-  <nav aria-label="Page sections">
-    <a href="#home" aria-label="Home"><svg aria-hidden="true"><use href="#house"/></svg></a>
-    <a href="#work">Impact</a>
-    <a href="#leadership">Leadership</a>
-    <a href="#experience">Experience</a>
-    <a href="#contact" aria-label="Contact"><svg aria-hidden="true"><use href="#mail"/></svg></a>
-  </nav>
+    <section class="card contact" id="contact">
+      <img src="images/jk.svg" width="44" height="44" alt="">
+      <div>
+        <h2>Get in touch</h2>
+        <a href="mailto:hello@jatin.cc">hello@jatin.cc <svg aria-hidden="true"><use href="#open"/></svg></a>
+      </div>
+      <button type="button" id="copy-email" aria-label="Copy email" title="Copy email" hidden>
+        <svg aria-hidden="true"><use href="#copy"/></svg>
+      </button>
+      <span role="status"></span>
+    </section>
+  </div>
 
   <div class="details">
     <article id="about">
+      <img class="monogram" src="images/jk.svg" alt="" width="56" height="56">
       <h2>About me</h2>
       <p>I started in embedded software, moved into web platforms and now lead engineering at HenCo Group. I’m based in Adelaide, South Australia.</p>
       <p>I work with the CEO and senior leaders on where to invest, then help engineers choose the architecture and delivery approach. My master’s in engineering management complements that hands-on work.</p>
@@ -167,25 +242,45 @@
     <article id="investment">
       <small>HenCo Group</small>
       <h2>$300K in annual savings</h2>
-      <p>I wanted to bring down the cost of running our platforms without compromising availability. I tackled cloud usage and vendor contracts separately.</p>
-      <h3>$120K less in cloud costs</h3>
-      <p>I introduced cost tagging and monthly reviews so we could see where we were spending money and track the effect of changes.</p>
-      <h3>$180K less in vendor spend</h3>
-      <p>I reviewed our technology vendors and renegotiated renewals. Those savings, together with the cloud reductions, totalled $300,000 a year.</p>
-      <h3>99.9% availability</h3>
-      <p>I set service level objectives and error budgets and introduced incident reviews. We improved availability to 99.9% while reducing costs.</p>
+      <p>I wanted to reduce operating costs without compromising service availability. I separated what we used in the cloud from what we paid under vendor contracts.</p>
+      <h3>Where the savings came from</h3>
+      <div class="split" aria-hidden="true"></div>
+      <details open>
+        <summary>$120K · Cloud costs</summary>
+        <p>I introduced cost tagging and monthly reviews so we could see where we spent money and track the effect of changes. That reduced our annual cloud bill by $120,000.</p>
+      </details>
+      <details>
+        <summary>$180K · Vendor contracts</summary>
+        <p>I reviewed our technology vendors and renegotiated renewals, saving a further $180,000 a year.</p>
+      </details>
+      <h3>Keeping services reliable</h3>
+      <p>I set service level objectives and error budgets and introduced incident reviews. We improved availability to 99.9% while cutting costs.</p>
     </article>
     <article id="integration">
       <small>HenCo Group</small>
       <h2>Three brands, one platform.</h2>
       <p>When Moveyourself, U-Haul and U-Tow merged to form HenCo Group, the three hire brands had overlapping systems.</p>
-      <p>I set a shared engineering roadmap with senior leaders and led the integration onto a single platform. We retired four duplicate systems and cut tooling spend by 25%.</p>
+      <h3>One engineering roadmap</h3>
+      <p>I worked with senior leaders to agree on priorities across all three brands and led the integration onto a shared platform.</p>
+      <fieldset class="comparison">
+        <legend>Platform integration</legend>
+        <label><input type="radio" name="stage" value="before">Before</label>
+        <label><input type="radio" name="stage" value="after" checked>After</label>
+        <div class="brands"><span>Moveyourself</span><span>U-Haul</span><span>U-Tow</span></div>
+        <div class="before">Overlapping systems</div>
+        <div class="after">One shared platform</div>
+      </fieldset>
+      <h3>Four fewer systems</h3>
+      <p>We retired four duplicate systems and cut tooling spend by 25%.</p>
     </article>
     <article id="cloud">
       <small>Trak’N Go</small>
       <h2>Moving GPS tracking to AWS.</h2>
-      <p>I proposed and led the migration of Trak’N Go’s GPS tracking infrastructure to AWS. It reduced running costs by 70–90% while improving scalability and reliability.</p>
-      <p>I also led the redesign of the tracking dashboard using React, Express.js and MongoDB, and implemented single sign-on with Keycloak and delivery pipelines with GitHub Actions.</p>
+      <p>At Trak’N Go, we needed to bring down the cost of running the GPS tracking service while making it easier to scale.</p>
+      <h3>Moving the service and rebuilding the dashboard</h3>
+      <p>I proposed the move to AWS and led the migration. I also led the dashboard redesign using React, Express.js and MongoDB, and implemented Keycloak single sign-on and GitHub Actions delivery pipelines.</p>
+      <h3>70–90% lower running costs</h3>
+      <p>The AWS migration reduced infrastructure costs and improved scalability and reliability for Trak’N Go.</p>
     </article>
     <article id="people-lead">
       <h2>Growing the team</h2>
@@ -193,14 +288,27 @@
       <p>I manage hiring, onboarding and performance reviews. I introduced career pathways and delegated more responsibility to help engineers grow in their roles.</p>
     </article>
     <article id="ai">
+      <small>HenCo Group</small>
       <h2>Shorter delivery times</h2>
-      <p>At HenCo I led the migration of legacy applications to modern .NET. Smaller batches, CI/CD and AI-assisted development helped us reduce feature lead time by 30%.</p>
-      <h3>85% weekly AI tool adoption</h3>
-      <p>I selected coding tools and coached engineers on agent workflows, reusable instructions and AI-assisted code review. We set review and governance standards and measured weekly adoption.</p>
+      <p>We wanted to shorten the time it took to deliver features in our legacy applications. I led the move to modern .NET and introduced smaller releases through CI/CD.</p>
+      <h3>Introducing AI with review standards</h3>
+      <p>I selected coding tools and coached engineers on agent workflows, reusable instructions and AI-assisted code review. We set governance standards and tracked weekly use.</p>
+      <h3>Two different measures</h3>
+      <p>Feature lead time fell by 30% across the delivery changes. Separately, weekly adoption of AI tools reached 85%.</p>
     </article>
   </div>
-  <dialog aria-labelledby="panel-heading">
+  </main>
+  <dialog id="story" aria-labelledby="panel-heading">
     <form method="dialog"><button type="submit" aria-label="Close" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button></form>
+  </dialog>
+  <dialog id="commands" aria-labelledby="commands-title">
+    <form method="dialog">
+      <h2 id="commands-title">Quick navigation</h2>
+      <button type="submit" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </form>
+    <input type="search" autofocus aria-label="Filter sections and stories" placeholder="Find a section or case study">
+    <div class="results"></div>
+    <p role="status"></p>
   </dialog>
 </body>
 </html>
